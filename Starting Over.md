@@ -1,527 +1,148 @@
-# 🖥️ Windows Fresh Install Checklist
-
-A practical checklist for setting up a newly installed Windows PC for stability, security, and performance.
+# Windows Setup Reference
 
 ---
 
-# 📋 Table of Contents
+## System Checks
 
-- Windows Update
-- Drivers
-- System Protection
-- Windows Security
-- Essential Applications
-- Optional Applications
-- Hardware Monitoring
-- Gaming Tools
-- Backup Strategy
-- Browser Setup
-- Windows Settings
-- Maintenance
-- Things to Avoid
-- Useful Links
+| Item | Notes | Where |
+|---|---|---|
+| Windows Update fully current | Repeat until no updates left | Settings > Windows Update |
+| BIOS/UEFI up to date | Prevents boot, NVMe, and driver issues | Motherboard/laptop manufacturer site |
+| SSD mode correct (NVMe/AHCI) | Prevents BCD/boot corruption | BIOS settings |
+| Windows activated | Removes watermark, unlocks personalization | Settings > System > Activation |
+| System Restore enabled on C: | Needed for restore points to work | Search "Create a restore point" |
 
 ---
 
-# 1. Windows Update
+## Core System Settings
 
-Before installing anything else:
-
-- [ ] Open **Settings → Windows Update**
-- [ ] Install all available updates
-- [ ] Restart
-- [ ] Repeat until no updates remain
-
----
-
-# 2. Install Drivers
-
-## AMD Systems
-
-Install the latest AMD Chipset Driver.
-
-Official:
-https://www.amd.com/en/support/download/drivers.html
+| Setting | Where | Why |
+|---|---|---|
+| Show file extensions | File Explorer > View > Show | Avoids disguised file types |
+| Show hidden files | File Explorer > View > Show | Needed for config editing |
+| Power plan | Settings > System > Power | Balanced or High Performance |
+| Startup apps trimmed | Task Manager > Startup Apps | Faster boot |
+| Dark mode | Settings > Personalization > Colors | Preference |
 
 ---
 
-## Graphics Drivers
+## Package Manager
 
-### AMD GPUs
+Windows ships with **winget** on modern builds. Fastest way to install most tools below.
 
-Install AMD Software: Adrenalin Edition.
-
-Official:
-https://www.amd.com/en/support/download/drivers.html
-
-### NVIDIA GPUs
-
-https://www.nvidia.com/download/
-
-### Intel GPUs
-
-https://www.intel.com/content/www/us/en/download-center/home.html
-
----
-
-# 3. Enable System Protection
-
-Open:
-
-```
-Create a restore point
+```powershell
+winget install --id <package-id>
 ```
 
-For the Windows drive:
-
-- [ ] Turn **System Protection ON**
-- [ ] Allocate 5–10 GB
-- [ ] Create Restore Point
-
-Suggested names:
-
-- Fresh Windows
-- Fresh Windows + Drivers
-- Fresh Windows + Apps
+Look up IDs: https://winget.run
 
 ---
 
-# 4. Windows Security
+## Essential Apps
 
-Open Windows Security and verify:
-
-- [ ] Real-time Protection
-- [ ] Firewall
-- [ ] SmartScreen
-- [ ] Tamper Protection
-
-No third-party antivirus is required for most users.
+| App | Purpose | Link |
+|---|---|---|
+| Google Chrome or Brave | Browser | https://www.google.com/chrome/ |
+| 7-Zip | Archive extraction | https://www.7-zip.org/ |
+| VLC Media Player | Media playback | https://www.videolan.org/vlc/ |
+| Everything (voidtools) | Instant file search | https://www.voidtools.com/ |
+| PowerToys | Window snapping, renaming, color picker | https://learn.microsoft.com/en-us/windows/powertoys/ |
+| Notepad++ | Lightweight text/code editor | https://notepad-plus-plus.org/ |
+| Discord | Communication | https://discord.com/ |
+| Spotify | Music | https://www.spotify.com/ |
 
 ---
 
-# 5. Essential Applications
+## Developer Setup
+
+Main stack: Python/Django, HTMX, JavaScript basics.
+
+| Tool | Purpose | Link |
+|---|---|---|
+| Git | Version control | https://git-scm.com/downloads |
+| GitHub CLI | Manage GitHub from terminal | https://cli.github.com/ |
+| VS Code | Primary code editor | https://code.visualstudio.com/ |
+| Python (latest stable) | Backend language | https://www.python.org/downloads/ |
+| Node.js (LTS) | JS runtime, npm | https://nodejs.org/ |
+| Windows Terminal | Better terminal than default cmd | https://aka.ms/terminal |
+| Postman or Insomnia | API testing | https://www.postman.com/ |
+| DB Browser for SQLite | Inspect SQLite DBs used in Django dev | https://sqlitebrowser.org/ |
+| Docker Desktop | Containerized dev environments | https://www.docker.com/products/docker-desktop/ |
+
+### Python
+
+```powershell
+python -m pip install --upgrade pip
+pip install virtualenv
+```
+
+Per-project virtual environment: `python -m venv venv`, activate with `venv\Scripts\activate`, keep a `requirements.txt`.
+
+### VS Code Extensions
+
+| Extension | Purpose |
+|---|---|
+| Python (Microsoft) | Language support |
+| Pylance | Type checking/intellisense |
+| Django | Template and syntax support |
+| GitLens | Git history inline |
+| Prettier | Formatting for JS/HTML/CSS |
+| Live Server | Quick static preview |
+| indent-rainbow | Visual indent clarity |
+
+---
 
 ## Browser
 
-Brave
-
-https://brave.com/
-
----
-
-## Archive Manager
-
-7-Zip
-
-https://www.7-zip.org/
+| Item | Notes | Link |
+|---|---|---|
+| Account sync | Bookmarks, passwords, extensions | - |
+| uBlock Origin | Ad/tracker blocking | https://ublockorigin.com/ |
+| Bitwarden | Password manager | https://bitwarden.com/ |
+| Default search engine | Preference | - |
 
 ---
 
-## Media Player
+## Cloud, Backup, GitHub
 
-VLC
+| Item | Notes |
+|---|---|
+| Cloud storage (Google Drive / OneDrive) | Document backup |
+| GitHub account + SSH key | Required for pushing to repos |
+| Portfolio repos cloned | AssessAI, Commodo, etc. |
+| File History or backup tool | Protects against drive failure |
 
-https://www.videolan.org/
+### SSH key for GitHub
 
----
+```powershell
+ssh-keygen -t ed25519 -C "your_email@example.com"
+```
 
-## Game Platform
-
-Steam
-
-https://store.steampowered.com/
-
----
-
-## Communication
-
-Discord
-
-https://discord.com/
+Add public key here: https://github.com/settings/keys
 
 ---
 
-## Password Manager
+## Security
 
-Bitwarden
-
-https://bitwarden.com/
-
----
-
-## Microsoft PowerToys
-
-Window management and productivity.
-
-https://learn.microsoft.com/windows/powertoys/
+| Item | Notes | Where |
+|---|---|---|
+| Windows Defender real-time protection | Should be on by default | Settings > Privacy & Security > Windows Security |
+| BitLocker | Encrypts drive if hardware supports it | Same as above |
+| Strong sign-in (password/Windows Hello) | Settings > Accounts > Sign-in options |
+| Firewall active | Verify it's on | Windows Security |
 
 ---
 
-## Everything Search
+## Optional Tools
 
-Instant file searching.
-
-https://www.voidtools.com/
-
----
-
-## ShareX
-
-Screenshot and screen recording utility.
-
-https://getsharex.com/
+| App | Purpose | Link |
+|---|---|---|
+| Figma | UI design work | https://www.figma.com/ |
+| OBS Studio | Screen recording | https://obsproject.com/ |
+| ShareX | Screenshots and quick edits | https://getsharex.com/ |
+| Obsidian | Notes and documentation | https://obsidian.md/ |
+| TreeSize Free | Disk space analysis | https://www.jam-software.com/treesize_free |
 
 ---
 
-# 6. Optional Applications
-
-## OBS Studio
-
-Recording & Streaming
-
-https://obsproject.com/
-
----
-
-## HandBrake
-
-Video Converter
-
-https://handbrake.fr/
-
----
-
-## Notepad++
-
-Text Editor
-
-https://notepad-plus-plus.org/
-
----
-
-## Visual Studio Code
-
-Code Editor
-
-https://code.visualstudio.com/
-
----
-
-## Git
-
-Version Control
-
-https://git-scm.com/
-
----
-
-# 7. Hardware Monitoring
-
-## HWiNFO64 ⭐ Recommended
-
-Complete hardware monitoring.
-
-https://www.hwinfo.com/
-
----
-
-## CPU-Z
-
-CPU and RAM information.
-
-https://www.cpuid.com/softwares/cpu-z.html
-
----
-
-## GPU-Z
-
-Graphics card information.
-
-https://www.techpowerup.com/gpuz/
-
----
-
-## CrystalDiskInfo
-
-SSD/HDD health monitoring.
-
-https://crystalmark.info/en/software/crystaldiskinfo/
-
----
-
-## CrystalDiskMark
-
-Storage benchmarking.
-
-https://crystalmark.info/en/software/crystaldiskmark/
-
----
-
-## WizTree
-
-Visual disk space analyzer.
-
-https://diskanalyzer.com/
-
----
-
-# 8. Gaming Tools
-
-## MSI Afterburner
-
-GPU monitoring and overclocking.
-
-https://www.msi.com/Landing/afterburner
-
----
-
-## CapFrameX
-
-Frame time analysis.
-
-https://www.capframex.com/
-
----
-
-# 9. Backup Strategy
-
-Recommended:
-
-- [ ] OneDrive
-- [ ] Google Drive
-- [ ] External HDD
-- [ ] NAS
-
-System Image Backup:
-
-## Veeam Agent Free
-
-https://www.veeam.com/products/free/microsoft-windows.html
-
----
-
-## FreeFileSync
-
-Folder synchronization.
-
-https://freefilesync.org/
-
----
-
-# 10. Browser Setup
-
-Using Brave?
-
-Recommended:
-
-- Enable Shields
-- Enable HTTPS-Only Mode
-- Enable Password Leak Detection
-- Enable Sync (optional)
-
----
-
-# 11. Windows Settings
-
-## Gaming
-
-Settings → Gaming
-
-- [ ] Game Mode ON
-
----
-
-## Startup Apps
-
-Settings → Apps → Startup
-
-Disable unnecessary startup applications.
-
----
-
-## Power Mode
-
-Desktop:
-
-Balanced
-
-Laptop:
-
-Balanced or Best Performance
-
----
-
-## Storage Sense
-
-Settings → Storage
-
-Enable Storage Sense.
-
----
-
-# 12. Maintenance
-
-Monthly
-
-- [ ] Windows Update
-- [ ] GPU Driver Update
-- [ ] SSD Health Check
-- [ ] Backup Important Files
-- [ ] Create Restore Point before major software changes
-
----
-
-# 13. Things to Avoid
-
-Avoid installing:
-
-- Driver Booster
-- Registry Cleaners
-- RAM Optimizers
-- PC Speed-Up Utilities
-- Driver download websites
-- Unofficial software mirrors
-
-Download software only from official websites.
-
----
-
-# Useful Links
-
-## Microsoft
-
-https://www.microsoft.com/
-
----
-
-## AMD
-
-https://www.amd.com/
-
----
-
-## NVIDIA
-
-https://www.nvidia.com/
-
----
-
-## Intel
-
-https://www.intel.com/
-
----
-
-## Brave
-
-https://brave.com/
-
----
-
-## Steam
-
-https://store.steampowered.com/
-
----
-
-## Discord
-
-https://discord.com/
-
----
-
-## 7-Zip
-
-https://www.7-zip.org/
-
----
-
-## VLC
-
-https://www.videolan.org/
-
----
-
-## PowerToys
-
-https://learn.microsoft.com/windows/powertoys/
-
----
-
-## Everything
-
-https://www.voidtools.com/
-
----
-
-## ShareX
-
-https://getsharex.com/
-
----
-
-## Bitwarden
-
-https://bitwarden.com/
-
----
-
-## HWiNFO
-
-https://www.hwinfo.com/
-
----
-
-## CrystalDiskInfo
-
-https://crystalmark.info/en/software/crystaldiskinfo/
-
----
-
-## WizTree
-
-https://diskanalyzer.com/
-
----
-
-## Veeam
-
-https://www.veeam.com/products/free/microsoft-windows.html
-
----
-
-# Final Checklist
-
-## Windows
-
-- [ ] Windows Updated
-- [ ] Drivers Installed
-- [ ] Restore Point Created
-- [ ] Windows Security Enabled
-
-## Software
-
-- [ ] Browser
-- [ ] Steam
-- [ ] Discord
-- [ ] 7-Zip
-- [ ] VLC
-- [ ] PowerToys
-- [ ] Everything
-- [ ] ShareX
-- [ ] Bitwarden
-
-## Maintenance
-
-- [ ] Backup Strategy
-- [ ] SSD Health Tool Installed
-- [ ] Hardware Monitor Installed
-- [ ] Monthly Maintenance Plan
-
----
-
-**Version:** 1.0
-
-**License:** MIT
-
-Feel free to fork, improve, and share.
+*Keep this versioned in a personal notes or dotfiles repo so it stays current across machines.*
